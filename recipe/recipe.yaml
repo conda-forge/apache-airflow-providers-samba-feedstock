@@ -1,6 +1,6 @@
 context:
   name: apache-airflow-providers-samba
-  version: "4.14.1"
+  version: "4.15.0"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/apache_airflow_providers_samba-${{ version }}.tar.gz
-  sha256: 1f9fca86db7689a00e43e93514981a2b3c4b5ebd2b3dc7e1710f1ad21e639957
+  sha256: e4ad6af5264ae885afe867de20e0b09ce58ac49eca42902128ca3c99a23ec2ed
 
 build:
   noarch: python
@@ -19,12 +19,13 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - flit-core ==4.1.0
+    - flit-core ==4.2.0
   run:
     - python >=${{ python_min }}
     - apache-airflow >=2.11.0
-    - apache-airflow-providers-common-compat >=1.10.1
-    - smbprotocol >=1.5.0
+    - apache-airflow-providers-common-compat >=1.12.0
+    - fsspec >=2024.6.0
+    - smbprotocol >=1.17.0
 
 tests:
   - python:
